@@ -10,7 +10,7 @@ import {
 export default function Navbar() {
     return (
 
-        <nav className="rounded-full border border-neutral-800 bg-black/70 backdrop-blur relative flex items-center px-6 py-4">
+        <nav className="rounded-full border border-neutral-800 bg-black/30  backdrop-blur relative flex items-center px-6 py-4">
             <div>
                 Logo
             </div>

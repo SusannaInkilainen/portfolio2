@@ -13,7 +13,7 @@ export default function Socials() {
             </Link>
 
             <Link
-                href="https://linkedin.com/in/kayttajanimi"
+                href="https://www.linkedin.com/in/susanna-inkil%C3%A4inen/"
                 target="_blank"
                 aria-label="LinkedIn"
                 className="flex items-center rounded-full border gap-2 border-green-700 px-5 py-3 transition hover:bg-green-900"
