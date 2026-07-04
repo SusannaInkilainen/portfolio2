@@ -1,5 +1,5 @@
 export default function Introduction() {
     return (
-        <section>da</section>
+        <div>da</div>
     );
 }
