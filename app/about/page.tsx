@@ -9,6 +9,8 @@ export default function AboutPage() {
         <main className="mx-auto max-w-7xl px-6 py-20">
 
             <div className="grid gap-16 lg:grid-cols-[220px_1fr]">
+                {/*TODO: kuva + puhutut kielet
+                 */}
 
                 {/* Vasen navigaatio */}
                 <aside>
