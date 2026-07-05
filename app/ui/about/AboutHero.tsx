@@ -3,7 +3,7 @@ import Socials from "@/app/ui/Socials";
 export default function AboutHero(){
     return (
         <section className="mb-24">
-            <section className="py-24">
+            <section id="about" className="py-24">
                 <h1 className="mt-6 max-w-4xl text-5xl font-bold leading-tight md:text-7xl">
                     Susanna Inkiläinen
                 </h1>
