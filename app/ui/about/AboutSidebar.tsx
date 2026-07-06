@@ -59,7 +59,7 @@ export default function AboutSidebar() {
     ];
 
     return (
-        <nav className="sticky top-1/2 -translate-y-1/2">
+        <nav className="fixed top-1/2 -translate-y-1/2 inset-y-0 left-0">
             <ul className="space-y-5">
                 {links.map((link) => (
                     <li key={link.id}>
