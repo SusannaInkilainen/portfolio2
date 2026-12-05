@@ -1,25 +1,19 @@
 import Socials from "@/app/ui/Socials";
+import Reveal from "@/app/ui/Reveal";
+import { about, hero, site } from "@/app/data/content";
 
-export default function AboutHero(){
+export default function AboutHero() {
     return (
-        <section className="mb-24">
-            <section id="about" className="py-24">
-                <h1 className="mt-6 max-w-4xl text-5xl font-bold leading-tight md:text-7xl">
-                    Susanna Inkiläinen
-                </h1>
-                <h2 className="uppercase tracking-[0.3em]  text-neutral-500">IT Engineer</h2>
-                <div className="mt-8">
+        <section id="about" className="scroll-mt-32 pt-8">
+            <Reveal>
+                <p className="text-sm font-semibold uppercase tracking-[0.3em] text-green-400">{site.role}</p>
+                <h1 className="mt-4 text-5xl font-bold leading-tight tracking-tight md:text-7xl">{site.name}</h1>
+                <p className="mt-6 max-w-3xl text-2xl leading-snug text-neutral-300">{hero.tagline}</p>
+                <p className="mt-6 max-w-3xl text-lg leading-8 text-neutral-400">{about.intro}</p>
+                <div className="mt-10">
                     <Socials />
                 </div>
-
-                <div className="mt-12 max-w-3xl space-y-6 text-lg leading-8 text-neutral-400">
-                    <p>
-                        I graduated as an IT Engineer in 2024 and enjoy developing
-                        applications that combine clean code, thoughtful design, and a great
-                        user experience.
-                    </p>
-                </div>
-            </section>
+            </Reveal>
         </section>
     );
 }

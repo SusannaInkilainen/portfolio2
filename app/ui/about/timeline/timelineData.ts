@@ -22,7 +22,7 @@ export const timelineData: TimelineEvent[] = [
         title: 'Kahviteknikko, Jobmeal',
         year: '2022, 4kk (kesätyö)',
         description:
-            'JobMeal tarjosi minulla mahdollisuuden päästä tutustumaan kahviteknikon maailmaan. Huolsin ja täytin asiakaskohteissa kahvikoneita.',
+            'JobMeal tarjosi minulle mahdollisuuden päästä tutustumaan kahviteknikon maailmaan. Huolsin ja täytin asiakaskohteissa kahvikoneita.',
         learning: 'Itsenäinen työskentely, päivän aikatauluttaminen, loogisen ajattelun kehittyminen',
         type: "work",
     },
