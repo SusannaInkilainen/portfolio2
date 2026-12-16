@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { ArrowUpRightIcon, CheckCircleIcon, ChatBubbleBottomCenterTextIcon } from "@heroicons/react/24/outline";
+import { ArrowUpRightIcon, CheckCircleIcon } from "@heroicons/react/24/outline";
 import type { Project } from "@/app/data/content";
 
 export default function FeaturedProject({ project }: { project: Project }) {
@@ -68,17 +68,6 @@ export default function FeaturedProject({ project }: { project: Project }) {
                     <h3 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-4xl">{project.title}</h3>
                     {project.subtitle && <p className="mt-2 text-lg text-violet-300">{project.subtitle}</p>}
                     <p className="mt-5 leading-7 text-neutral-300">{project.description}</p>
-                    {project.quote && (
-                        <figure className="mt-6 rounded-2xl border border-violet-500/25 bg-violet-500/5 p-5">
-                            <ChatBubbleBottomCenterTextIcon className="h-5 w-5 text-violet-300" />
-                            <blockquote className="mt-3 text-sm italic leading-6 text-neutral-200">
-                                ”{project.quote.text}”
-                            </blockquote>
-                            <figcaption className="mt-3 text-xs uppercase tracking-wider text-violet-300">
-                                {project.quote.source}
-                            </figcaption>
-                        </figure>
-                    )}
                     {!current && <TagsAndLinks project={project} />}
                     </div>
 

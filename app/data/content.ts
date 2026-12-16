@@ -138,7 +138,6 @@ export type Project = {
     subtitle?: string;
     points?: string[];
     gallery?: ProjectImage[];
-    quote?: { text: string; source: string };
 };
 
 export const projects: Project[] = [
@@ -173,20 +172,15 @@ export const projects: Project[] = [
         year: "2025–2026",
         featured: true,
         description:
-            "Kehitin tutkimusprojektin tarpeisiin ohjelman, joka antaa juoksumatolla kävelevälle henkilölle reaaliaikaista palautetta polvinivelen kuormituksesta kävelyn aikana. Ohjelma toteutettiin juoksumattojärjestelmän omalla ohjelmistolla, joka tarjosi alustan datan käsittelyyn ja visualisointiin. Datankäsittely tehtiin Lua-kielellä, jonka opettelin projektia varten.",
+            "Kehitin tutkimusprojektin tarpeisiin ohjelman, joka antaa juoksumatolla kävelevälle henkilölle reaaliaikaista palautetta polvinivelen kuormituksesta kävelyn aikana. Ohjelma toteutettiin juoksumattojärjestelmän omalla ohjelmistolla, joka tarjosi alustan datan käsittelyyn ja visualisointiin. Datankäsittely tehtiin Lua-kielellä, jonka opettelin projektia varten. Omaksuin uudet teknologiat nopeasti ja pääsin varhain itse kehitystyöhön, ja valmis ohjelma palvelee tutkimusta hyvin ja ylitti alkuperäiset tavoitteet.",
         points: [
             "Perehtyminen mittausteknologioihin: juoksumaton voima-anturointi, liikeanalyysijärjestelmä ja niiden ohjelmistot",
             "Ihmisen liikkumisen biomekaniikan ymmärtäminen ohjelman kehitystyön pohjaksi",
             "Modulaariset Lua-datankäsittelymoduulit, jotka mahdollistavat välittömän biomekaanisen palautteen",
-            "Lopputulos palvelee tutkimuksen tarpeita erinomaisesti ja ylitti alkuoletukset",
             "Tutkimusryhmän laiteosaamisen kasvattaminen tulevia tutkimusprojekteja varten",
             "Avustaminen aineistonhallinnassa, tutkimusmittauksissa, data-analyysissä ja tieteellisen julkaisun valmistelussa",
         ],
         tags: ["Lua", "D-Flow", "MATLAB", "Biomekaniikka", "Liikeanalyysi", "Reaaliaikainen data", "Tutkimus"],
-        quote: {
-            text: "Susanna oli nopea oppija ja pystyi nopeasti etenemään itse ohjelmiston kehitysvaiheeseen. […] ohjelmasta syntyi erinomaisesti tutkimuksen tarpeita palveleva ja lopputulos on jopa alkuoletusta parempi.",
-            source: "Työtodistus, tutkimusprojektin vastuuhenkilö",
-        },
     },
     {
         title: "Mobiilipeli lukuhetken rinnalla",
