@@ -9,6 +9,7 @@ export default function FeaturedProject({ project }: { project: Project }) {
     const gallery = project.gallery ?? [];
     const [active, setActive] = useState(0);
     const current = gallery[active];
+    const fit = project.galleryFit === "contain" ? "object-contain" : "object-cover object-top";
 
     return (
         <article className="overflow-hidden rounded-[2rem] border border-green-500/25 bg-neutral-900/50 shadow-2xl shadow-green-950/40">
@@ -17,14 +18,14 @@ export default function FeaturedProject({ project }: { project: Project }) {
                 {current && (
                     <div className="border-b border-neutral-800 bg-neutral-950/60 p-4 sm:p-6 lg:flex lg:flex-col lg:justify-center lg:border-b-0 lg:border-r">
                         <figure>
-                            <div className="relative aspect-16/10 overflow-hidden rounded-2xl border border-white/10 bg-neutral-900">
+                            <div className={`relative overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 ${project.galleryFit === "contain" ? "aspect-2/1" : "aspect-16/10"}`}>
                                 <Image
                                     key={current.src}
                                     src={current.src}
                                     alt={current.alt}
                                     fill
                                     sizes="(min-width: 1024px) 640px, 100vw"
-                                    className="animate-[fadeIn_0.4s_ease-out] object-cover object-top"
+                                    className={`animate-[fadeIn_0.4s_ease-out] ${fit}`}
                                 />
                             </div>
                             {current.caption && (
@@ -33,7 +34,7 @@ export default function FeaturedProject({ project }: { project: Project }) {
                         </figure>
 
                         {gallery.length > 1 && (
-                            <div className="mt-4 grid grid-cols-4 gap-3">
+                            <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(64px,1fr))] gap-3">
                                 {gallery.map((img, i) => (
                                     <button
                                         key={img.src}
@@ -47,7 +48,7 @@ export default function FeaturedProject({ project }: { project: Project }) {
                                                 : "border-neutral-800 opacity-60 hover:opacity-100"
                                         }`}
                                     >
-                                        <Image src={img.src} alt="" fill sizes="150px" className="object-cover object-top" />
+                                        <Image src={img.src} alt="" fill sizes="150px" className={fit} />
                                     </button>
                                 ))}
                             </div>

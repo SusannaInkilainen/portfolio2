@@ -129,6 +129,8 @@ export type Project = {
     links?: { label: string; href: string }[];
     // Nostoprojektin lisätiedot
     featured?: boolean;
+    // "contain" näyttää kuvat kokonaan rajaamatta (esim. mobiilipelin kuvakaappaukset)
+    galleryFit?: "cover" | "contain";
     subtitle?: string;
     points?: string[];
     gallery?: ProjectImage[];
@@ -176,6 +178,14 @@ export const projects: Project[] = [
         ],
         tags: ["Unity", "Mobiilipeli", "Käyttöliittymäsuunnittelu", "Saavutettavuus", "Yhteistyöprojekti"],
         links: [{ label: "Lue opinnäytetyö", href: "https://urn.fi/URN:NBN:fi:amk-2024121335407" }],
+        galleryFit: "contain",
+        gallery: [
+            { src: "/images/opinnaytetyo/valikko.png", alt: "Pelin päävalikko, jossa neljä minipeliä kuvakkeineen", caption: "Päävalikko: neljä minipeliä" },
+            { src: "/images/opinnaytetyo/etsi-nalle.png", alt: "Etsi nalle -minipeli, jossa nalle piilossa huoneessa", caption: "Etsi nalle" },
+            { src: "/images/opinnaytetyo/hiekkakakut.png", alt: "Hiekkalaatikko-minipeli, jossa lapioidaan hiekkaa ämpäriin", caption: "Rakenna hiekkalinna" },
+            { src: "/images/opinnaytetyo/pyykit.png", alt: "Pyykkien lajittelu oikean värisiin laatikoihin", caption: "Lajittele pyykit" },
+            { src: "/images/opinnaytetyo/unity-editori.png", alt: "Nalle-objekti Unity-editorissa komponentteineen", caption: "Kehitystyötä Unity-editorissa" },
+        ],
     },
     {
         title: "Kuntoutussovellus Quest 3 -laseille",
