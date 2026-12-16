@@ -6,8 +6,29 @@ export interface TimelineEvent {
     description: string;
     learning: string;
     type: "education" | "work";
+    meta?: string;
 }
 export const timelineData: TimelineEvent[] = [
+    {
+        id: 9,
+        title: 'Tutkimusteknikko, Itä-Suomen yliopisto',
+        year: '01/2026 - 06/2026',
+        meta: 'Kuopio · Kokoaikainen · Paikan päällä',
+        description:
+            'Projektityö. Kävelyn biomekaniikkaa reaaliajassa analysoivan ja sen avulla palautetta antavan sovelluksen jatkokehitys. Sovelluksen käyttöönotto ja perehdyttäminen tutkimustoiminnassa, pilottitutkimuksen toteuttaminen sekä datan käsittely. Muissa tutkimustoimissa avustaminen.',
+        learning: 'MATLAB, Lua, Datan käsittely, Perehdyttäminen',
+        type: "work",
+    },
+    {
+        id: 10,
+        title: 'Software Developer, Pohjois-Savon hyvinvointialue',
+        year: '10/2025 - 12/2025',
+        meta: 'Kuopio · Kokoaikainen · Paikan päällä',
+        description:
+            'Ohjelmistokehitystä Lua-kielellä ja D-Flow-ohjelmistolla.',
+        learning: 'Lua, D-Flow',
+        type: "work",
+    },
     {
         id: 1,
         title: 'Harjoittelu, Savonian XR Center',

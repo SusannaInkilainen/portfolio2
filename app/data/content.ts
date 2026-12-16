@@ -36,8 +36,8 @@ export const highlights = [
         text: "Olen nopea työssäni, uskallan ajatella boksin ulkopuolelta ja olen valmis etsimään ratkaisuja ongelmiin.",
     },
     {
-        title: "Tekoäly",
-        text: "Tekköö sitä tätä ja tuota tekoälyllä, kantsii koklaa now.",
+        title: "Luovuus",
+        text: "Luovuus kulkee mukana kaikessa tekemisessäni. Piirrän, kirjoitan ja rakennan omia projekteja, joissa koodi, kuvat ja tarinat kohtaavat.",
     },
 ];
 
@@ -71,6 +71,10 @@ export const skillGroups = [
             "Kontekstiohjeet (AGENTS.md)",
             "Tekoälyn tuotoksen tarkistus",
         ],
+    },
+    {
+        title: "Tutkimus & data",
+        items: ["MATLAB", "Lua", "D-Flow", "Datan käsittely", "Biomekaniikka", "Pilottitutkimukset"],
     },
     {
         title: "Työkalut",

@@ -1,8 +1,8 @@
-import { AcademicCapIcon, LightBulbIcon, SparklesIcon } from "@heroicons/react/24/outline";
+import { AcademicCapIcon, LightBulbIcon, PaintBrushIcon } from "@heroicons/react/24/outline";
 import { highlights, quote } from "@/app/data/content";
 import Reveal from "@/app/ui/Reveal";
 
-const icons = [AcademicCapIcon, LightBulbIcon, SparklesIcon];
+const icons = [AcademicCapIcon, LightBulbIcon, PaintBrushIcon];
 
 export default function QuoteHighlights() {
     return (

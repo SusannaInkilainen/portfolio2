@@ -17,6 +17,7 @@ export default function TimelineItem({ item }: { item: TimelineEvent }) {
                     <span className="font-mono text-sm text-green-400">{item.year}</span>
                 </div>
                 {place && <p className="mt-1 text-neutral-500">{place}</p>}
+                {item.meta && <p className="mt-1 text-xs uppercase tracking-wider text-neutral-600">{item.meta}</p>}
                 <p className="mt-4 leading-7 text-neutral-300">{item.description}</p>
                 {item.learning && (
                     <div className="mt-5">
