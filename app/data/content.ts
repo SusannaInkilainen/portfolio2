@@ -74,7 +74,7 @@ export const skillGroups = [
     },
     {
         title: "Tutkimus & data",
-        items: ["MATLAB", "Lua", "D-Flow", "Reaaliaikaiset palautejärjestelmät", "Liikkeenkaappaus", "Datan käsittely", "Biomekaniikka", "Pilottitutkimukset"],
+        items: ["MATLAB", "Lua", "D-Flow", "Reaaliaikaiset palautejärjestelmät", "Liikkeenkaappaus", "Voima-anturointi", "Liikeanalyysi", "Datan käsittely", "Data-analyysi", "Aineistonhallinta", "Biomekaniikka", "Pilottitutkimukset"],
     },
     {
         title: "Työkalut",
@@ -97,6 +97,10 @@ export const skillGroups = [
             "Konfliktien ratkaiseminen",
             "Priorisointi",
             "Aikataulutus",
+            "Ongelmanratkaisu",
+            "Projektinhallinta",
+            "Nopea oppiminen",
+            "Kommunikointi tiimissä",
         ],
     },
 ];
@@ -134,6 +138,7 @@ export type Project = {
     subtitle?: string;
     points?: string[];
     gallery?: ProjectImage[];
+    quote?: { text: string; source: string };
 };
 
 export const projects: Project[] = [
@@ -161,6 +166,27 @@ export const projects: Project[] = [
             // TODO: Lisää komentokeskuksen kuvat tänne, esim.
             // { src: "/images/grimoir/komentokeskus-1.jpg", alt: "...", caption: "Komentokeskus" },
         ],
+    },
+    {
+        title: "Reaaliaikainen palaute polvinivelen kuormituksesta",
+        subtitle: "Tutkimusteknikko · Itä-Suomen yliopisto & Pohjois-Savon hyvinvointialue",
+        year: "2025–2026",
+        featured: true,
+        description:
+            "Kehitin tutkimusprojektin tarpeisiin ohjelman, joka antaa juoksumatolla kävelevälle henkilölle reaaliaikaista palautetta polvinivelen kuormituksesta kävelyn aikana. Ohjelma toteutettiin juoksumattojärjestelmän omalla ohjelmistolla, joka tarjosi alustan datan käsittelyyn ja visualisointiin. Datankäsittely tehtiin Lua-kielellä, jonka opettelin projektia varten.",
+        points: [
+            "Perehtyminen mittausteknologioihin: juoksumaton voima-anturointi, liikeanalyysijärjestelmä ja niiden ohjelmistot",
+            "Ihmisen liikkumisen biomekaniikan ymmärtäminen ohjelman kehitystyön pohjaksi",
+            "Modulaariset Lua-datankäsittelymoduulit, jotka mahdollistavat välittömän biomekaanisen palautteen",
+            "Lopputulos palvelee tutkimuksen tarpeita erinomaisesti ja ylitti alkuoletukset",
+            "Tutkimusryhmän laiteosaamisen kasvattaminen tulevia tutkimusprojekteja varten",
+            "Avustaminen aineistonhallinnassa, tutkimusmittauksissa, data-analyysissä ja tieteellisen julkaisun valmistelussa",
+        ],
+        tags: ["Lua", "D-Flow", "MATLAB", "Biomekaniikka", "Liikeanalyysi", "Reaaliaikainen data", "Tutkimus"],
+        quote: {
+            text: "Susanna oli nopea oppija ja pystyi nopeasti etenemään itse ohjelmiston kehitysvaiheeseen. […] ohjelmasta syntyi erinomaisesti tutkimuksen tarpeita palveleva ja lopputulos on jopa alkuoletusta parempi.",
+            source: "Työtodistus, tutkimusprojektin vastuuhenkilö",
+        },
     },
     {
         title: "Mobiilipeli lukuhetken rinnalla",
