@@ -1,0 +1,56 @@
+# Rakentaa portfolion ja julkaisee sen pullasusi.net-palvelimelle FTP:llä.
+#
+# Käynnistyy, kun main-haaraan pushataan (esim. kun claude-haara yhdistetään
+# mainiin), tai käsin: Actions → "Julkaise pullasusi.net" → Run workflow.
+#
+# Tarvittavat asetukset (Settings → Secrets and variables → Actions):
+#   Secrets:   FTP_SERVER     esim. ftp.pullasusi.net
+#              FTP_USERNAME   FTP-käyttäjätunnus
+#              FTP_PASSWORD   FTP-salasana
+#   Variables (valinnaisia):
+#              FTP_SERVER_DIR palvelimen kansio, loppuu /-merkkiin (oletus ./)
+#              FTP_PROTOCOL   ftps (oletus) tai ftp, jos palvelin ei tue salausta
+
+name: Julkaise pullasusi.net
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hae koodi
+        uses: actions/checkout@v7
+
+      - name: Asenna Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Asenna riippuvuudet
+        run: npm ci
+
+      - name: Rakenna sivusto
+        run: npm run build
+
+      - name: Siirrä palvelimelle
+        # SamKirkland/FTP-Deploy-Action v4.4.0, lukittu commit-tunnisteeseen
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          local-dir: ./out/
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
