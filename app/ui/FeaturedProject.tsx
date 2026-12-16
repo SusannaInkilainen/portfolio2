@@ -12,7 +12,7 @@ export default function FeaturedProject({ project }: { project: Project }) {
 
     return (
         <article className="overflow-hidden rounded-[2rem] border border-green-500/25 bg-neutral-900/50 shadow-2xl shadow-green-950/40">
-            <div className="grid lg:grid-cols-[1.15fr_1fr]">
+            <div className={current ? "grid lg:grid-cols-[1.15fr_1fr]" : undefined}>
                 {/* Kuvagalleria */}
                 {current && (
                     <div className="border-b border-neutral-800 bg-neutral-950/60 p-4 sm:p-6 lg:flex lg:flex-col lg:justify-center lg:border-b-0 lg:border-r">
@@ -56,7 +56,8 @@ export default function FeaturedProject({ project }: { project: Project }) {
                 )}
 
                 {/* Teksti */}
-                <div className="flex flex-col p-8 sm:p-10">
+                <div className={`p-8 sm:p-10 ${current ? "flex flex-col" : "grid gap-10 lg:grid-cols-2 lg:gap-14"}`}>
+                    <div>
                     <div className="flex items-center gap-3">
                         <span className="rounded-full bg-green-500/15 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-green-300 ring-1 ring-green-500/30">
                             Nostoprojekti
@@ -66,9 +67,11 @@ export default function FeaturedProject({ project }: { project: Project }) {
                     <h3 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-4xl">{project.title}</h3>
                     {project.subtitle && <p className="mt-2 text-lg text-violet-300">{project.subtitle}</p>}
                     <p className="mt-5 leading-7 text-neutral-300">{project.description}</p>
+                    {!current && <TagsAndLinks project={project} />}
+                    </div>
 
                     {project.points && (
-                        <ul className="mt-6 space-y-3">
+                        <ul className={current ? "mt-6 space-y-3" : "space-y-4 lg:border-l lg:border-neutral-800 lg:pl-10"}>
                             {project.points.map((point) => (
                                 <li key={point} className="flex gap-3 text-sm leading-6 text-neutral-400">
                                     <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-green-400" />
@@ -78,6 +81,16 @@ export default function FeaturedProject({ project }: { project: Project }) {
                         </ul>
                     )}
 
+                    {current && <TagsAndLinks project={project} />}
+                </div>
+            </div>
+        </article>
+    );
+}
+
+function TagsAndLinks({ project }: { project: Project }) {
+    return (
+        <>
                     <ul className="mt-7 flex flex-wrap gap-2">
                         {project.tags.map((tag) => (
                             <li key={tag} className="rounded-full bg-green-500/10 px-3 py-1 text-xs font-medium text-green-300 ring-1 ring-green-500/20">
@@ -102,8 +115,6 @@ export default function FeaturedProject({ project }: { project: Project }) {
                             ))}
                         </div>
                     )}
-                </div>
-            </div>
-        </article>
+        </>
     );
 }

@@ -74,15 +74,15 @@ export const skillGroups = [
     },
     {
         title: "Tutkimus & data",
-        items: ["MATLAB", "Lua", "D-Flow", "Datan käsittely", "Biomekaniikka", "Pilottitutkimukset"],
+        items: ["MATLAB", "Lua", "D-Flow", "Reaaliaikaiset palautejärjestelmät", "Liikkeenkaappaus", "Datan käsittely", "Biomekaniikka", "Pilottitutkimukset"],
     },
     {
         title: "Työkalut",
         items: ["Git & GitHub", "Vite", "npm", "WebStorm"],
     },
     {
-        title: "XR",
-        items: ["Meta Quest 3", "Kuntoutussovellukset", "XR-teknologia"],
+        title: "XR & pelikehitys",
+        items: ["Unity", "Mobiilipelit", "Meta Quest 3", "XR-teknologia", "Kuntoutussovellukset"],
     },
     {
         title: "Luovuus",
@@ -159,6 +159,23 @@ export const projects: Project[] = [
             // TODO: Lisää komentokeskuksen kuvat tänne, esim.
             // { src: "/images/grimoir/komentokeskus-1.jpg", alt: "...", caption: "Komentokeskus" },
         ],
+    },
+    {
+        title: "Mobiilipeli lukuhetken rinnalla",
+        subtitle: "Opinnäytetyö · Savonia-ammattikorkeakoulu",
+        year: "2024",
+        featured: true,
+        description:
+            "Opinnäytetyönä kehitin mobiilipelin, joka tukee lapsen keskittymistä ”Minun äitini”- ja ”Minun isäni”-kirjojen lukemisen aikana. Kirjat kertovat äidin tai isän masennuksesta lapsen silmin. Työ toteutettiin yhteistyössä Savon mielenterveysomaiset – FinFami ry:n kanssa. Peli tarjoaa kevyen lähestymisen vaikeaan aiheeseen viemättä liikaa huomiota kirjalta.",
+        points: [
+            "Unity-pelimoottorilla toteutettu sovellus, jossa neljä minipeliä: nallen etsiminen, hiekkakakkujen rakentaminen, pyykkien lajittelu ja jalkapallo",
+            "Suunniteltu leikki-ikäisille (n. 5–7-vuotiaille): yksinkertaiset kontrollit ja selkeät tehtävät",
+            "Visuaalisiin ikoneihin perustuva käyttöliittymä lapsille, jotka eivät vielä osaa lukea",
+            "Yhtenäinen ulkoasu ja eri laitteille skaalautuva käyttöliittymä",
+            "Teoriaosuudessa masennus sairautena, sen vaikutukset lapseen ja lapsen mielenterveyttä suojaavat tekijät",
+        ],
+        tags: ["Unity", "Mobiilipeli", "Käyttöliittymäsuunnittelu", "Saavutettavuus", "Yhteistyöprojekti"],
+        links: [{ label: "Lue opinnäytetyö", href: "https://urn.fi/URN:NBN:fi:amk-2024121335407" }],
     },
     {
         title: "Kuntoutussovellus Quest 3 -laseille",

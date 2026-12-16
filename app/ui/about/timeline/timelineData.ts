@@ -25,8 +25,8 @@ export const timelineData: TimelineEvent[] = [
         year: '10/2025 - 12/2025',
         meta: 'Kuopio · Kokoaikainen · Paikan päällä',
         description:
-            'Ohjelmistokehitystä Lua-kielellä ja D-Flow-ohjelmistolla.',
-        learning: 'Lua, D-Flow',
+            'Kehitin modulaarisen reaaliaikaisen palautejärjestelmän liikkeenkaappaus- ja maareaktiovoima-analyysiin. Toteutin Lua-pohjaisia datankäsittelymoduuleja, jotka mahdollistavat välittömän biomekaanisen palautteen.',
+        learning: 'Lua, D-Flow, Reaaliaikaiset järjestelmät, Liikkeenkaappaus',
         type: "work",
     },
     {
@@ -69,7 +69,7 @@ export const timelineData: TimelineEvent[] = [
         id: 5,
         title: 'Tietotekniikan insinööri, Savonia',
         year: '2021-2024',
-        description: 'Painotuksena ohjelmistotekniikka, sekä suoritin maisteripolun opintoja.',
+        description: 'Painotuksena ohjelmistotekniikka, sekä suoritin maisteripolun opintoja. Opinnäytetyönä toteutin Unity-mobiilipelin, joka tukee lasta vanhemman masennuksesta kertovien kirjojen lukuhetkellä.',
         learning: "",
         type: "education",
     },
