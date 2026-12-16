@@ -58,12 +58,31 @@ export const skillGroups = [
         items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML & CSS"],
     },
     {
+        title: "Backend & tietokannat",
+        items: ["PHP", "SQL", "Tietokantasuunnittelu", "Ylläpitopaneelit"],
+    },
+    {
+        title: "Tekoäly & agentit",
+        items: [
+            "Claude & Claude Code",
+            "GitHub Copilot",
+            "Agenttien ohjaaminen",
+            "Kehotesuunnittelu",
+            "Kontekstiohjeet (AGENTS.md)",
+            "Tekoälyn tuotoksen tarkistus",
+        ],
+    },
+    {
         title: "Työkalut",
         items: ["Git & GitHub", "Vite", "npm", "WebStorm"],
     },
     {
         title: "XR",
         items: ["Meta Quest 3", "Kuntoutussovellukset", "XR-teknologia"],
+    },
+    {
+        title: "Luovuus",
+        items: ["Piirtäminen", "Kirjoittaminen", "Visuaalinen suunnittelu", "Tarinankerronta"],
     },
     {
         title: "Työelämätaidot",
@@ -78,15 +97,65 @@ export const skillGroups = [
     },
 ];
 
+// Tekoälyosaamisen erittely Minä-sivulle.
+export const aiSkills = {
+    intro:
+        "Käytän tekoälyä päivittäisenä työparina koodauksessa ja suunnittelussa. Tärkeintä ei ole pelkkä työkalu, vaan ymmärrys siitä, miten agenttia ohjataan ja miten sen jälki varmistetaan.",
+    tools: [
+        { name: "Claude & Claude Code", text: "Agenttipohjainen kehitys: koko ominaisuuksien toteutus, refaktorointi ja virheiden selvitys suoraan repositoriossa." },
+        { name: "GitHub Copilot", text: "Koodin täydennys ja nopeat ehdotukset editorissa arjen koodaustyössä." },
+    ],
+    practices: [
+        "Tehtävien rajaaminen ja selkeiden ohjeiden antaminen agentille",
+        "Projektikohtaiset kontekstiohjeet (CLAUDE.md / AGENTS.md), jotta agentti tuntee projektin käytännöt",
+        "Agentin työskentely omassa Git-haarassa ja muutosten katselmointi ennen yhdistämistä",
+        "Tuotoksen varmistaminen: build, lint, tyyppitarkistus ja kuvakaappaukset",
+        "Virheiden selvittäminen yhdessä agentin kanssa lokien ja virheilmoitusten pohjalta",
+        "Agentin käyttöoikeuksien ja ympäristön (esim. verkkoyhteydet) hallinta",
+    ],
+};
+
+export type ProjectImage = { src: string; alt: string; caption?: string };
+
 export type Project = {
     title: string;
     year: string;
     description: string;
     tags: string[];
     links?: { label: string; href: string }[];
+    // Nostoprojektin lisätiedot
+    featured?: boolean;
+    subtitle?: string;
+    points?: string[];
+    gallery?: ProjectImage[];
 };
 
 export const projects: Project[] = [
+    {
+        title: "Grimoir Stable",
+        subtitle: "Virtuaalitalli ja sen komentokeskus",
+        year: "2025–",
+        featured: true,
+        description:
+            "Grimoir Stable on itse suunnittelemani ja toteuttamani virtuaalitalli, joka yhdistää ohjelmoinnin ja luovan tekemisen. Sivusto toimii PHP:llä ja SQL-tietokannalla, ja sen sisältö, piirrokset ja tarinat ovat omaa käsialaani.",
+        points: [
+            "PHP-backend ja SQL-tietokanta hevosille, sukutauluille, kilpailutuloksille ja päiväkirjoille",
+            "Komentokeskus: oma ylläpitopaneeli, jolla tallin hevosia ja sisältöä hallitaan selaimessa",
+            "Suodatettavat hevoslistaukset ja yksityiskohtaiset hevosprofiilit",
+            "Omat piirrokset ja kuvitukset sekä kirjoitetut tarinat tallin arjesta",
+            "Visuaalinen ilme ja käyttöliittymä suunniteltu alusta asti itse",
+        ],
+        tags: ["PHP", "SQL", "Tietokannat", "Piirtäminen", "Kirjoittaminen", "UI-suunnittelu"],
+        links: [{ label: "Vieraile sivustolla", href: "https://grimoir.pullasusi.net/" }],
+        gallery: [
+            { src: "/images/grimoir/etusivu.jpg", alt: "Grimoir Stablen etusivu, jossa piirrettyjä hevosia vuoristomaisemassa", caption: "Etusivu ja oma kuvitus" },
+            { src: "/images/grimoir/hevoset.jpg", alt: "Grimoir Stablen hevoslistaus suodattimineen", caption: "Suodatettava hevoslistaus" },
+            { src: "/images/grimoir/hevosprofiili.jpg", alt: "Hevosen profiilisivu tietoineen ja laatuarvosteluineen", caption: "Hevosprofiili tietokannasta" },
+            { src: "/images/grimoir/tallikirja.jpg", alt: "Tallikirja, jossa tarinoita tallin arjesta", caption: "Tallikirja ja tarinat" },
+            // TODO: Lisää komentokeskuksen kuvat tänne, esim.
+            // { src: "/images/grimoir/komentokeskus-1.jpg", alt: "...", caption: "Komentokeskus" },
+        ],
+    },
     {
         title: "Kuntoutussovellus Quest 3 -laseille",
         year: "2024",

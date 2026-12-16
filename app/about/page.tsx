@@ -6,6 +6,7 @@ import Timeline from "@/app/ui/about/timeline/Timeline";
 import AboutSidebar from "@/app/ui/about/AboutSidebar";
 import ProfileCard from "@/app/ui/about/ProfileCard";
 import Skills from "@/app/ui/Skills";
+import AiSkills from "@/app/ui/about/AiSkills";
 import { about } from "@/app/data/content";
 
 export const metadata: Metadata = {
@@ -42,6 +43,7 @@ export default function AboutPage() {
                         type="education"
                     />
                     <Skills id="skills" />
+                    <AiSkills />
                     <GitHubContributions />
                 </div>
             </div>

@@ -7,6 +7,7 @@ const links = [
     { id: "experience", label: "Työkokemus" },
     { id: "education", label: "Koulutus" },
     { id: "skills", label: "Taidot" },
+    { id: "ai", label: "Tekoäly" },
     { id: "github", label: "GitHub" },
 ];
 

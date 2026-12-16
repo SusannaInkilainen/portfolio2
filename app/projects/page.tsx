@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { FaGithub } from "react-icons/fa";
 import { projects, site } from "@/app/data/content";
 import ProjectCard from "@/app/ui/ProjectCard";
+import FeaturedProject from "@/app/ui/FeaturedProject";
 import Reveal from "@/app/ui/Reveal";
 import SectionHeading from "@/app/ui/SectionHeading";
 import ContactCTA from "@/app/ui/ContactCTA";
@@ -18,8 +19,16 @@ export default function ProjectsPage() {
                     Kokoelma projekteja opinnoista, työelämästä ja omalta ajalta. Lisää koodia löytyy GitHubistani.
                 </SectionHeading>
 
-                <div className="mt-16 grid gap-6 md:grid-cols-2">
-                    {projects.map((project, i) => (
+                {projects
+                    .filter((project) => project.featured)
+                    .map((project) => (
+                        <Reveal key={project.title} className="mt-16">
+                            <FeaturedProject project={project} />
+                        </Reveal>
+                    ))}
+
+                <div className="mt-6 grid gap-6 md:grid-cols-2">
+                    {projects.filter((project) => !project.featured).map((project, i) => (
                         <Reveal key={project.title} delay={(i % 2) * 0.1}>
                             <ProjectCard project={project} />
                         </Reveal>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { projects } from "@/app/data/content";
 import ProjectCard from "@/app/ui/ProjectCard";
+import FeaturedProject from "@/app/ui/FeaturedProject";
 import Reveal from "@/app/ui/Reveal";
 import SectionHeading from "@/app/ui/SectionHeading";
 
@@ -15,8 +16,15 @@ export default function FeaturedProjects() {
                     <ArrowRightIcon className="h-4 w-4 transition group-hover:translate-x-1" />
                 </Link>
             </div>
-            <div className="mt-14 grid gap-6 md:grid-cols-2">
-                {projects.slice(0, 2).map((project, i) => (
+            {projects
+                .filter((project) => project.featured)
+                .map((project) => (
+                    <Reveal key={project.title} className="mt-14">
+                        <FeaturedProject project={project} />
+                    </Reveal>
+                ))}
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
+                {projects.filter((project) => !project.featured).slice(0, 2).map((project, i) => (
                     <Reveal key={project.title} delay={i * 0.1}>
                         <ProjectCard project={project} />
                     </Reveal>
